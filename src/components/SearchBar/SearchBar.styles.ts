@@ -5,19 +5,21 @@ import type { StyledSearchInputProps } from './SearchBar.types';
 
 export const SearchIconWrapper = styled('div')(({ theme }) => ({
   color: theme.palette.secondary.main,
-  width: theme.spacing(8),
-  height: theme.spacing(8),
-  marginRight: theme.spacing(2),
+  width: theme.spacing(6),
+  height: theme.spacing(6),
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+  flexShrink: 0,
+  pointerEvents: 'none',
   '& .MuiSvgIcon-root': {
-    fontSize: theme.typography.h4.fontSize,
+    fontSize: '24px',
+    fill: '#D884FC',
   },
 }));
 
 export const SearchBarContainer = styled('div')<StyledSearchInputProps>(
-  ({ theme, $fullWidth = false }) => ({
+  ({ theme, $fullWidth = true }) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(1, 4),
@@ -29,6 +31,15 @@ export const SearchBarContainer = styled('div')<StyledSearchInputProps>(
     minWidth: $fullWidth ? '100%' : theme.spacing(25), // ~200px
     width: $fullWidth ? '100%' : 'auto',
     border: `1px solid ${theme.palette.divider}`,
+    
+    '&:has(input:focus)': {
+      border: `1px solid #D884FC`,
+      boxShadow: `0 0 0 1px #D884FC`,
+    },
+    
+    '&:hover:not(:has(input:focus))': {
+      border: `1px solid ${theme.palette.action.hover}`,
+    },
   })
 );
 

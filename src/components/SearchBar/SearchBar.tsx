@@ -15,6 +15,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   disabled = DEFAULT_PROPS.disabled,
   fullWidth = false,
   'data-testid': dataTestId,
+  'aria-label': ariaLabel,
   ...rest
 }) => {
   const isControlled = value !== undefined;
@@ -33,14 +34,16 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       onSearch?.(inputValue);
     }
   };
-  const { 'aria-label': ariaLabel, ...restWithoutAria } = rest;
+  const handleSearch = () => {
+    onSearch?.(currentValue);
+  };
   return (
     <SearchBarContainer $fullWidth={fullWidth} data-testid={dataTestId}>
-      <SearchIconWrapper>
-        <SearchIcon fontSize="inherit" />
+      <SearchIconWrapper aria-label='Search' onClick={handleSearch} >
+        <SearchIcon />
       </SearchIconWrapper>
       <SearchInputBase
-        {...restWithoutAria}
+        {...rest}
         value={currentValue}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
